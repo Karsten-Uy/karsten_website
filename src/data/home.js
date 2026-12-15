@@ -123,7 +123,7 @@ export const techStack = {
       title: 'Simulation & Verification',
       tagline: 'Pre-silicon · test',
       items: [
-        { name: 'SystemC / TLM-2.0', logo: systemc, where: 'Pre-silicon models of 3+ IP blocks at Intel' },
+        { name: 'SystemC / TLM-2.0', logo: systemc, where: 'Pre-silicon models of 3 IP blocks at Intel' },
         { name: 'C++', logo: cpp, where: 'Synopsys RTL analysis tool; Intel SystemC models (C++17)' },
         { name: 'Google Test', logo: googletest, where: 'SystemC model unit tests at Intel' },
         { name: 'Python', logo: python, where: 'ML model packaging at Synopsys, ICBC automation, ROS2 nodes, scrapers' },

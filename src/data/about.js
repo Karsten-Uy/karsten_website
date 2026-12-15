@@ -47,7 +47,7 @@ export const aboutPage = {
     stats: [
       { value: '<1 ms', label: 'KFX audio latency' },
       { value: '200+', label: 'Firmware tests at Intel' },
-      { value: '3+', label: 'IP blocks modelled at Intel' },
+      { value: '3', label: 'IP blocks modelled at Intel' },
       { value: '10+ yrs', label: 'Playing guitar & bass' },
     ],
     workedWithHeading: 'Worked with',
