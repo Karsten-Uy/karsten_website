@@ -13,9 +13,8 @@
 //     featured         -> appears in the home-page post-footer highlights
 
 import ubcroomfinder from '../assets/ubc_room_finder.png';
-// Placeholder image — swap '../assets/robot.png' for the real MODaN image once it's added to assets.
-import modan from '../assets/robot.png';
 import arc4Img from '../assets/arc4.jpg';
+import modanImg from '../assets/modan.png';
 import kirbequalizerDemo from '../assets/KirbEqualizerDemo.mp4';
 import preAIaudio from '../assets/preAIaudio.mp3';
 import postAIaudio from '../assets/postAIAudio.mp3';
@@ -27,9 +26,9 @@ export const projects = [
     title: 'KFX Engine',
     date: 'December 2025 - Present',
     category: 'Hardware Development and Audio Engineering',
-    technologies: 'SystemVerilog, FPGA, Fixed-Point DSP, Python',
+    technologies: 'SystemVerilog, FPGA, Fixed-Point DSP',
     description:
-      'A real-time multi-effects guitar processor written in SystemVerilog on the Intel Cyclone V (DE1-SoC) FPGA, running a 12-stage, 48 kHz/16-bit pipelined DSP chain with sub-millisecond (<1ms) latency for live performance. Its fixed-point modules include a 3rd-order polynomial tanh amp distortion, an 8-sample lookahead compressor, and a multiplier-free Feedback Delay Network reverb of eight fractional-delay lines coupled by a lossless 8x8 Hadamard matrix, all holding 50 MHz timing closure through pipelining and multicycle-path constraints, alongside an always-on YIN pitch tracker for chromatic tuning. A live JTAG-UART host link (Avalon-MM adapter) and a transport-agnostic command-parser FSM let a Python Tkinter GUI and CLI read, write, dump, and save a 512-byte parameter store on the running board, while four preset banks persist across power cycles in EPCQ SPI flash via a custom erase/program FSM. A gain-ramp fade FSM and GPIO/ADC expression-pedal controls round out the engine, which also mirrors to a class-compliant Arduino USB-MIDI controller.',
+      'A real-time multi-effects guitar processor written in SystemVerilog on the Intel Cyclone V (DE1-SoC) FPGA, running a 12-stage, 48 kHz/16-bit pipelined DSP chain with sub-millisecond latency for live performance. It extends a codec audio-loopback design with fixed-point modules including a 3rd-order polynomial tanh distortion, an 8-sample lookahead compressor, and a multiplier-free Feedback Delay Network reverb of eight fractional-delay lines coupled by an 8x8 Hadamard matrix, all holding 50 MHz timing closure through pipelining and multicycle-path constraints, alongside an always-on YIN pitch tracker for tuning. Four preset banks persist across power cycles in EPCQ SPI flash, a fade FSM smooths bank switches, and five footswitches plus an expression pedal drive the board. A class-compliant Arduino USB-MIDI controller, wired in parallel to the same switches, controls a DAW.',
     link: 'https://github.com/Karsten-Uy/KFX_Engine',
     media: { type: 'embed', src: 'https://www.youtube.com/embed/onfJxRNhYNg?si=2LQUfOQEICjkqymk' },
     showOnExperience: true,
@@ -43,7 +42,7 @@ export const projects = [
     category: 'Hardware Development',
     technologies: 'SystemVerilog, FPGA, ModelSim',
     description:
-      'A synthesizable ARC4 decryption engine on the Intel Cyclone V (DE1-SoC) FPGA that instantiates 150+ parallel cores to crack ciphertext at 3,500+ keys/sec. Timing closure was achieved at 120 MHz by pipelining the RTL and optimizing resource utilization to 92% while mitigating routing congestion during the Quartus fitting stage. Functional correctness and throughput were verified using ModelSim and SystemVerilog UVM-inspired testbenches.',
+      'A synthesizable ARC4 decryption engine on the Intel Cyclone V (DE1-SoC) FPGA that instantiates 150+ parallel cores to search ~13M keys/sec, a 170× measured speedup over the 2-core 50 MHz baseline. Timing closure was achieved at 120 MHz by pipelining critical paths (including a 2-stage priority encoder for key select) at 92% logic utilization. Functional correctness was verified in ModelSim with self-checking SystemVerilog testbenches against reference models and known-answer ciphertext vectors.',
     // No public link — coursework project that can't be shared publicly.
     media: { type: 'image', src: arc4Img },
     showOnExperience: true,
@@ -69,11 +68,11 @@ export const projects = [
     title: 'MODaN',
     date: 'January 2026 - April 2026',
     category: 'Robotics and Autonomous Systems',
-    technologies: 'Python, ROS2, OpenCV, Kalman Filters',
+    technologies: 'Python, ROS2, OpenCV',
     description:
-      'Moving Obstacle Detection and Navigation — an autonomous racing perception and navigation system built on the F1Tenth platform. A real-time perception pipeline using an Intel RealSense D435i applies depth-gating and morphological filtering to segment obstacles at a deterministic 10 Hz, while a sensor-fusion engine of multi-frame Kalman filters tracks dynamic obstacle trajectories to cut state-estimation error from LiDAR noise and occlusions. The reactive navigation stack injects 3D visual data into LiDAR-based Follow-the-Gap to steer around moving obstacles in real time, and a ROS2 safety-interlock node evaluates Time-to-Collision at predicted intercept points to preemptively override motor commands and prevent high-speed collisions.',
-    link: 'https://github.com/Karsten-Uy',
-    media: { type: 'image', src: modan },
+      'Moving Obstacle Detection and Navigation — a ROS2 perception and navigation system on an F1Tenth car, built in a team of 6. The perception pipeline on an Intel RealSense RGB-D camera uses HSV masking, morphological filtering, depth gating and contour analysis to locate tennis balls in 3D at 10 Hz. A gap-follower node projects each tracked ball along its velocity and injects it into the LiDAR scan as a virtual obstacle to steer around, and a ROS2 safety node intercepts drive commands with tiered time-to-collision braking.',
+    // Course-org repo, not public — no link.
+    media: { type: 'image', src: modanImg },
     showOnExperience: true,
     showOnProjects: false,
     featured: false,

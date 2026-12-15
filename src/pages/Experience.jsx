@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { careerTimeline, featuredWork } from '../data/homeShowcase';
 import { pageFade } from '../utils/motion';
 import Bullet from '../components/Bullet';
+import ThumbPlaceholder from '../components/ThumbPlaceholder';
 
 // The Experience page is one transparent panel — a page header, the Work
 // Experience timeline (one card per role, hung off a connecting line), and
@@ -18,7 +19,7 @@ const CHIP =
   'rounded-full border border-[#5ce1e6]/30 bg-[#5ce1e6]/10 px-2.5 py-0.5 font-source-code-pro text-xs text-[#7de7eb]';
 
 // Glyph shown in a project's corner badge, keyed by badge label.
-const BADGE_GLYPH = { DEMO: '▶', RESEARCH: '✦', AUDIO: '♪', LIVE: '●' };
+const BADGE_GLYPH = { DEMO: '▶', RESEARCH: '✦', AUDIO: '♪', LIVE: '●', ROBOTICS: '◎' };
 
 // Faint, static night-sky accents — evokes the pixel sky without any extra
 // motion. Purely decorative.
@@ -205,13 +206,17 @@ const Experience = () => (
                 {/* Preview (left) */}
                 <div className="relative md:w-2/5 lg:w-[42%]">
                   <div className="h-48 w-full overflow-hidden md:h-full md:min-h-[228px]">
-                    <img
-                      src={p.thumb}
-                      alt={`${p.title} preview`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
+                    {p.thumb ? (
+                      <img
+                        src={p.thumb}
+                        alt={`${p.title} preview`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <ThumbPlaceholder title={p.title} />
+                    )}
                   </div>
                   {p.badge && (
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/55 px-2.5 py-1 font-source-code-pro text-[11px] font-bold uppercase tracking-[0.15em] text-[#5ce1e6] backdrop-blur-sm">

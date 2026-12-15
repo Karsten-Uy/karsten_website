@@ -5,7 +5,7 @@
 // touching the long-form data used elsewhere.
 //
 // In a bullet, wrap a stat in {curly braces} to render it as a highlighted chip,
-// e.g. "Trained ML models on {20K+ samples} via Bash pipelines".
+// e.g. "Validated 8 firmware features with {200+ tests}".
 //
 // featuredWork fields: the home grid reads {summary, tags, cta, thumb}; the
 // Experience bands additionally read {blurb, badge, actions} for the wider,
@@ -13,6 +13,7 @@
 
 import ubcroomfinder from '../assets/ubc_room_finder.png';
 import arc4Thumb from '../assets/arc4.jpg';
+import modanThumb from '../assets/modan.png';
 import { companyLogos } from './companyLogos';
 
 const ytThumb = (id) => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
@@ -23,9 +24,14 @@ export const careerTimeline = [
     id: 'intel',
     company: 'Intel',
     logo: companyLogos.Intel,
-    subtitle: 'System Simulation Intern · Hardware Development',
-    bullets: ['Building system simulations to validate next-generation hardware.'],
-    tags: ['SystemC', 'Bazel', 'Linux'],
+    subtitle: 'System Simulation Engineer Intern · Pre-Silicon Modelling & Firmware',
+    bullets: [
+      'Built untimed SystemC/TLM-2.0 (C++17) models of {3+ IP blocks}, enabling firmware development {12+ months before hardware} with tests running {10x faster} than emulation.',
+      'Wrote bare-metal C power-management firmware coordinating voltage and frequency changes across {3 IPs} via asynchronous IPC, closing design-spec gaps with architects.',
+      'Validated {8 firmware features} with {200+ tests} (Google Test, Unity/CMock), debugging 10 bugs in owned features (4 self-found).',
+      'Led an AI agent skill and a Python/GitHub Actions pipeline publishing {100+ doc pages}, used by 10+ engineers.',
+    ],
+    tags: ['SystemC', 'C++17', 'C', 'Bazel'],
     period: 'May 2026 – Present',
     current: true,
   },
@@ -33,11 +39,11 @@ export const careerTimeline = [
     id: 'synopsys',
     company: 'Synopsys Inc.',
     logo: companyLogos.Synopsys,
-    subtitle: 'R&D Software Engineer Intern · EDA Tooling',
+    subtitle: 'Software Engineer Intern · Formal Verification Tooling',
     bullets: [
-      'Built an AI-driven EDA verification flow for RTL design.',
-      'Trained ML models on {20K+ samples} via Bash pipelines, wired into a C++ RTL feature extractor.',
-      'Streamlined {10+ processes} with CLI + GUI tooling; regression across {100+ RTL designs}.',
+      'Built an ML-driven formal verification flow, running designs {20K+ times} on LSF farms to train models that lifted coverage {up to 8x} and cut runtime {up to 4.5x} across 7 VC Formal apps.',
+      'Extended a C++ RTL analysis tool to generate TCL setup scripts, sped up its extractor {1.5x}, and built CLI + GUI workflows for {10+ tool flows}.',
+      "Created the tool's first regression suite of {100+ designs} (previously 3, one taking 300 hours), catching a non-deterministic optimization before merge.",
     ],
     tags: ['C++', 'Python', 'Linux', 'TCL'],
     period: 'Jan – Aug 2025',
@@ -47,13 +53,13 @@ export const careerTimeline = [
     id: 'icbc',
     company: 'ICBC',
     logo: companyLogos.ICBC,
-    subtitle: 'Full-Stack Software Developer Intern · Automation & Software',
+    subtitle: 'Software Developer Intern · Automation & Web Apps',
     bullets: [
-      'Shipped RPA solutions in Blue Prism + Python, cutting annual costs.',
-      'Built scalable web apps with React, .NET, Flask, OutSystems & SQL.',
-      'Monitored {30+ automations} for uptime across enterprise systems.',
+      'Main backend developer on a three-tier React, .NET and Flask app in a {team of 5}, replacing a legacy Excel system with role-based access via Active Directory.',
+      "Built a Python automation for secure file transfers across departments' enterprise systems.",
+      'Helped triage incidents and test security patches for a team maintaining {30+ automations}.',
     ],
-    tags: ['C#', 'Blue Prism', 'React'],
+    tags: ['Python', 'Flask', 'React', '.NET'],
     period: 'May – Dec 2024',
     current: false,
   },
@@ -67,7 +73,7 @@ export const featuredWork = [
     kind: 'HARDWARE · AUDIO DSP',
     summary: 'Real-time guitar effects synthesized on an FPGA in SystemVerilog.',
     blurb:
-      'Real-time guitar effects synthesized on an FPGA in SystemVerilog — distortion, delay and modulation at sub-millisecond latency. A 12-stage fixed-point pipeline runs at 48 kHz with presets tuned live over USB.',
+      'A 12-stage fixed-point audio effects pipeline in SystemVerilog on an Intel Cyclone V, extended from a codec loopback design: 48 kHz/16-bit at sub-millisecond latency (25–30 samples), holding 50 MHz timing closure. Polynomial tanh distortion, an 8-sample lookahead compressor, an FDN reverb and a YIN pitch tracker, with 4 preset banks saved to flash.',
     tags: ['SystemVerilog', 'Quartus Prime', 'FPGA'],
     period: 'Dec 2025 — Present',
     badge: 'DEMO',
@@ -85,7 +91,7 @@ export const featuredWork = [
     kind: 'HARDWARE · FPGA',
     summary: 'A massively parallel ARC4 key-cracking engine on FPGA.',
     blurb:
-      'A synthesizable ARC4 engine on the DE1-SoC running 150+ parallel cores at 120 MHz — cracking ciphertext at 3,500+ keys/sec. Timing closure and 92% resource utilization were reached through RTL pipelining, verified with ModelSim testbenches.',
+      'A synthesizable ARC4 engine on the DE1-SoC running 150+ parallel cores at 120 MHz — searching ~13M keys/sec, a 170× measured speedup over the 2-core baseline. Timing closure and 92% logic utilization were reached through RTL pipelining, verified with self-checking ModelSim testbenches.',
     tags: ['SystemVerilog', 'FPGA', 'ModelSim'],
     period: 'Nov — Dec 2025',
     badge: 'HARDWARE',
@@ -96,12 +102,28 @@ export const featuredWork = [
     actions: [],
   },
   {
+    id: 'modan',
+    title: 'Moving Obstacle Detection (MODaN)',
+    kind: 'ROBOTICS · PERCEPTION',
+    summary: 'ROS2 perception that lets an F1Tenth car dodge moving tennis balls.',
+    blurb:
+      'A ROS2 perception pipeline on an F1Tenth car with an Intel RealSense camera, tracking moving tennis balls at 10 Hz. A gap-follower projects each ball along its velocity into the LiDAR scan as a virtual obstacle, and a safety node brakes on time-to-collision.',
+    tags: ['Python', 'ROS2', 'OpenCV'],
+    period: 'Jan — Apr 2026',
+    badge: 'ROBOTICS',
+    thumb: modanThumb,
+    hasPlay: false,
+    // Course-org repo, not public.
+    cta: null,
+    actions: [],
+  },
+  {
     id: 'ubc',
     title: 'UBC Room Finder',
     kind: 'FULL-STACK WEB',
-    summary: 'Find open study and class rooms across UBC in real time.',
+    summary: 'Find open study and class rooms across UBC by building and time.',
     blurb:
-      'Finds open study and class rooms across UBC in real time. A Python scraper ingests the timetable; a Next.js + Supabase app filters by building, date and time.',
+      'Finds open study and class rooms across UBC. A Python scraper ingests 120,000+ timetable bookings; a Next.js + Supabase app filters free rooms by building, date and time.',
     tags: ['Next.js', 'PostgreSQL', 'Python'],
     period: 'Dec 2025 — Present',
     badge: 'LIVE',
@@ -110,13 +132,13 @@ export const featuredWork = [
     cta: { label: 'View site', href: 'https://ubcroomfinder.vercel.app/' },
     actions: [
       { label: 'View site', href: 'https://ubcroomfinder.vercel.app/', primary: true },
-      { label: 'View code', href: 'https://github.com/Karsten-Uy/ubc_room_finder/' },
+      { label: 'View code', href: 'https://github.com/ubcroomfinder-tech/ubcroomfinder_app' },
     ],
   },
   {
     id: 'kirbeats',
     title: 'Kirbeats Project',
-    kind: 'MUSIC PRODUCTION',
+    kind: 'MUSIC · PRODUCTION & MIXING',
     summary: 'Original beats and tracks produced in Studio One and Ableton.',
     blurb:
       'Original beats and tracks produced in Studio One and Ableton, with mixing and video edits in DaVinci Resolve.',

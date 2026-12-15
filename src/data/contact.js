@@ -27,7 +27,7 @@ export const contactPage = {
     avatar,
     name: 'Karsten Uy',
     location: 'Vancouver · UBC',
-    status: 'Open to internships & new-grad roles',
+    status: 'Open to new-grad roles · from Sept 2027',
     channelsHeading: 'Reach me directly',
     // `type` selects the glyph in Contact.jsx; `value` is the display text.
     channels: [

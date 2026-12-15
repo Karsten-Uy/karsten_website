@@ -20,23 +20,24 @@ export const aboutPage = {
   photo: karsten,
   // Heading renders as `lead` + accent word (cyan) + `tail`, e.g.
   // "Engineering the sounds of tomorrow" (mirrors the home About panel).
-  title: { lead: 'Engineering the ', accent: 'sounds', tail: ' of tomorrow' },
+  title: { lead: 'Firmware and FPGAs for ', accent: 'audio', tail: ' hardware' },
   intro:
-    'I design real-time audio DSP and the hardware it runs on — from fixed-point FPGA effect chains to the firmware and tools behind them. Engineer by training, producer by ear.',
-  // Status pills under the intro. `dot: true` adds a glowing LED.
+    'I build the firmware and FPGA logic inside audio hardware: bare-metal C and pre-silicon SystemC models at Intel, real-time fixed-point DSP in RTL on my own time.',
+  // Status pills under the intro. `dot: true` adds a glowing LED. These are the
+  // facts a recruiter scans for: role type, start date, school, location.
   chips: [
-    { label: 'Vancouver, BC', dot: true },
-    { label: 'Open to work' },
-    { label: 'UBC Computer Engineering' },
-    { label: 'Graduating Nov 2027' },
+    { label: 'Open to new-grad roles', dot: true },
+    { label: 'Available Sept 2027' },
+    { label: 'UBC Computer Engineering · Nov 2027' },
+    { label: 'Vancouver, BC · Canada, US & UK' },
   ],
 
   // ---- My story (narrative beside the stat card) ------------------------
   story: {
     eyebrow: 'My Story',
     paragraphs: [
-      'I work where audio meets silicon, designing real-time DSP and the FPGA, firmware, and tooling that make it run. RTL effect chains, embedded control, host software: I like owning the whole signal path, from spec to the sound that comes out.',
-      "That ear was trained on stage. I've played guitar and bass for 10+ years and still perform live, and I produce and mix my own music. So I build audio tools the way a musician actually wants them: fast, low-latency, and full of character. Off the clock you'll catch me gigging, biking, or over-engineering a side project.",
+      'At Intel I write bare-metal C power-management firmware and the SystemC models it runs on, months before the silicon exists. Before that I built ML-driven formal verification tooling at Synopsys. On my own I built KFX, a 12-stage audio effects engine in SystemVerilog with sub-millisecond latency, because I wanted to hear my own DSP through an amp.',
+      "I've played guitar and bass for 10+ years and still perform live. I've crewed 10+ shows and run front-of-house for one, so I know what fails on stage: latency, noise, and gear that crashes at the wrong moment. That's the hardware I want to build. Off the clock you'll catch me gigging, producing, biking, or over-engineering a side project.",
     ],
   },
 
@@ -44,10 +45,10 @@ export const aboutPage = {
   glance: {
     heading: 'At a glance',
     stats: [
-      { value: '3+', label: 'Years building' },
-      { value: '10+', label: 'Years performing' },
-      { value: '4', label: 'Disciplines' },
-      { value: '3', label: 'Internships' },
+      { value: '<1 ms', label: 'KFX audio latency' },
+      { value: '200+', label: 'Firmware tests at Intel' },
+      { value: '12+ mo', label: 'Firmware before silicon' },
+      { value: '10+ yrs', label: 'Playing guitar & bass' },
     ],
     workedWithHeading: 'Worked with',
     logos: [
@@ -64,32 +65,32 @@ export const aboutPage = {
     heading: 'Where audio meets silicon',
     items: [
       {
-        title: 'Audio DSP',
+        title: 'Embedded Firmware',
         description:
-          'Real-time fixed-point audio DSP: distortion, dynamics, reverb, and pitch tracking.',
-        logo: sound,
-        tools: ['C++', 'Python', 'JUCE'],
-      },
-      {
-        title: 'FPGA & Embedded',
-        description:
-          'Audio algorithms running on real silicon: FPGA pipelines, firmware, and MIDI hardware.',
-        logo: eda,
-        tools: ['SystemVerilog', 'Quartus', 'Embedded C'],
-      },
-      {
-        title: 'Software Engineering',
-        description:
-          'End-to-end full-stack tools that ship: clean architecture, real users in mind.',
+          'Bare-metal C on real cores: power management, message queues and state machines, unit-tested with mocks.',
         logo: dev,
-        tools: ['React', 'Python', 'C#'],
+        tools: ['C', 'Unity/CMock', 'Bazel'],
       },
       {
-        title: 'Music Production',
+        title: 'FPGA & Audio DSP',
         description:
-          "A producer's ear: I build for musicians because I am one.",
+          'Synthesizable, pipelined RTL that closes timing: real-time fixed-point distortion, dynamics, reverb and pitch tracking.',
+        logo: sound,
+        tools: ['SystemVerilog', 'Quartus', 'ModelSim'],
+      },
+      {
+        title: 'Simulation & Verification',
+        description:
+          'Pre-silicon SystemC models and test suites that let firmware start before the hardware exists.',
+        logo: eda,
+        tools: ['SystemC/TLM-2.0', 'C++17', 'Google Test'],
+      },
+      {
+        title: 'Musician & Live Sound',
+        description:
+          'Guitarist, bassist and live-sound crew: the ear behind every design decision.',
         logo: musicProd,
-        tools: ['Studio One', 'Mixing', 'Sound Design'],
+        tools: ['Studio One', 'Live Sound', 'Mixing'],
       },
     ],
   },

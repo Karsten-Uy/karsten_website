@@ -66,9 +66,19 @@ const TechStack = () => {
                   .filter(Boolean)
                   .join(' ')}
               >
-                <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-white p-1">
-                  <img src={item.logo} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
-                </span>
+                {item.logo ? (
+                  <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-white p-1">
+                    <img src={item.logo} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                  </span>
+                ) : (
+                  // No logo yet: a monogram disc in the accent colour.
+                  <span
+                    aria-hidden="true"
+                    className="grid h-6 w-6 flex-none place-items-center rounded-full bg-[#5ce1e6] font-source-code-pro text-[10px] font-bold text-black"
+                  >
+                    {item.name.replace(/[^A-Za-z0-9+#]/g, '').slice(0, 2)}
+                  </span>
+                )}
                 {item.name}
               </span>
 

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { featuredWork } from '../../data/homeShowcase';
 import { projectsCta } from '../../data/home';
+import ThumbPlaceholder from '../ThumbPlaceholder';
 
 // Selected work as a single-column list inside one framed panel — each project a
 // compact row: small thumbnail (with a play badge for video) on the left, title
@@ -44,13 +45,17 @@ const FeaturedWork = () => {
             >
               {/* Thumbnail — 16:9 so YouTube frames sit flush; play badge for video */}
               <div className="relative aspect-video w-20 flex-none overflow-hidden rounded-lg border border-white/10 sm:w-24">
-                <img
-                  src={p.thumb}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                {p.thumb ? (
+                  <img
+                    src={p.thumb}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <ThumbPlaceholder title={p.title} />
+                )}
                 {p.hasPlay && (
                   <span className="absolute inset-0 grid place-items-center">
                     <span className="grid h-7 w-7 place-items-center rounded-full bg-black/55 backdrop-blur-sm">

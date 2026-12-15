@@ -31,6 +31,19 @@ import systemverilog from '../assets/TechLogos/sv.png';
 import quartus from '../assets/TechLogos/quartus.png';
 import arduino from '../assets/TechLogos/arduino.png';
 import audacity from '../assets/TechLogos/Audacity.png';
+import systemc from '../assets/TechLogos/systemc.png';
+import modelsim from '../assets/TechLogos/modelsim.svg';
+import googletest from '../assets/TechLogos/googletest.svg';
+import unity from '../assets/TechLogos/unity.png';
+import tcl from '../assets/TechLogos/tcl.svg';
+import lsf from '../assets/TechLogos/lsf.svg';
+import perforce from '../assets/TechLogos/perforce.svg';
+import githubactions from '../assets/TechLogos/githubactions.svg';
+import nextjs from '../assets/TechLogos/nextjs.svg';
+import supabase from '../assets/TechLogos/supabase.svg';
+import ros from '../assets/TechLogos/ros.svg';
+import opencv from '../assets/TechLogos/opencv.svg';
+import flask from '../assets/TechLogos/flask.svg';
 
 // Hero (CentreBlock). `titles` rotate in the typing animation; `name.nick` is
 // the highlighted nickname shown in quotes. The component renders `prefix + title`,
@@ -40,12 +53,14 @@ export const hero = {
   eyebrow: "Hello, I'm",
   name: { first: 'Karsten', nick: 'Kirby', last: 'Uy' },
   prefix: 'I am',
-  location: 'based in Canada',
+  location: 'based in Vancouver, Canada',
+  // Ordered by target role. Job titles always say "Engineer"; Musician closes
+  // the loop as the human note, not a job title.
   titles: [
+    ' an Embedded Firmware Engineer',
+    ' an FPGA / RTL Engineer',
     ' an Audio DSP Engineer',
-    ' a Hardware Designer',
-    ' an Embedded Engineer',
-    ' a Music Producer',
+    ' a Musician',
   ],
 };
 
@@ -58,8 +73,8 @@ export const projectsCta = { label: 'View full experience', to: '/experience' };
 
 // Post-footer intro band (AboutHomePage).
 export const aboutIntro = {
-  title: 'Engineering the sounds of tomorrow',
-  body: 'I design real-time audio DSP and the hardware it runs on — from fixed-point FPGA effect chains to the firmware and tools behind them. Engineer by training, producer by ear.',
+  title: 'Firmware and FPGAs for audio hardware',
+  body: 'I build the firmware and FPGA logic inside audio hardware: bare-metal C and pre-silicon SystemC models at Intel, real-time fixed-point DSP in RTL on my own time. A guitarist and bassist who has run front-of-house, I build gear the way a musician needs it — low-latency and reliable on stage.',
   ctaLabel: 'Learn more',
   ctaTo: '/about',
 };
@@ -69,14 +84,14 @@ export const whatIDo = {
   heading: 'What I Do',
   subtitle: 'Where audio meets silicon',
   cards: [
-    { title: 'Audio DSP', description: 'Real-time fixed-point audio DSP: distortion, dynamics, reverb, and pitch tracking.', logo: sound },
-    { title: 'FPGA & Embedded', description: 'Audio algorithms running on real silicon — FPGA pipelines, firmware, and MIDI hardware.', logo: eda },
-    { title: 'Software Engineering', description: 'End-to-end full-stack tools that ship.', logo: dev },
-    { title: 'Music Production', description: "A producer's ear — I build for musicians because I am one.", logo: musicProd },
+    { title: 'Embedded Firmware', description: 'Bare-metal C on real cores: power management, message queues and state machines, unit-tested with mocks.', logo: dev },
+    { title: 'FPGA & Audio DSP', description: 'Synthesizable, pipelined RTL that closes timing — real-time fixed-point effects at sub-millisecond latency.', logo: sound },
+    { title: 'Simulation & Verification', description: 'Pre-silicon SystemC models and test suites that let firmware start before the hardware exists.', logo: eda },
+    { title: 'Musician & Live Sound', description: 'Guitarist, bassist and live-sound crew — the ear behind every design decision.', logo: musicProd },
   ],
 };
 
-// Tech stack, grouped by discipline (mirrors the "What I Do" areas).
+// Tech stack, grouped by target role (firmware → RTL → verification → software → music).
 // To add a tool: import its logo at the top of this file, then drop a
 // { name, logo, where } object into the right group's `items` array.
 // `where` is the text shown in the hover tooltip (where the skill was used).
@@ -84,22 +99,63 @@ export const techStack = {
   heading: 'Tech Stack',
   groups: [
     {
-      title: 'Audio DSP & Hardware',
-      tagline: 'FPGA · DSP · firmware',
+      title: 'Firmware & Embedded',
+      tagline: 'Bare-metal · MCU · build',
       items: [
-        { name: 'SystemVerilog', logo: systemverilog, where: 'KFX Engine & ARC4 Decryptor RTL; Digital Systems Design' },
-        { name: 'C++', logo: cpp, where: 'Synopsys EDA Tools, Intel SystemC modelling' },
-        { name: 'C', logo: c, where: 'Intel' },
-        { name: 'Python', logo: python, where: 'DSP modelling, ICBC automations, and more' },
-        { name: 'Quartus', logo: quartus, where: 'FPGA synthesis & timing closure for KFX and ARC4' },
-        { name: 'Arduino', logo: arduino, where: 'Class-compliant USB-MIDI controller for KFX' },
-        { name: 'Linux', logo: linux, where: 'Cross-platform embedded and dev environment' },
+        { name: 'C', logo: c, where: 'Bare-metal power-management firmware at Intel' },
+        { name: 'Unity / CMock', logo: unity, where: 'Firmware unit tests at Intel' },
         { name: 'Bazel', logo: bazel, where: 'Build tooling for system simulation at Intel' },
-        { name: 'Git', logo: git, where: 'Version control across every project' },
+        { name: 'Arduino', logo: arduino, where: 'Class-compliant USB-MIDI controller for KFX' },
+        { name: 'Linux', logo: linux, where: 'AlmaLinux/CentOS tooling at Synopsys; daily dev environment' },
       ],
     },
     {
-      title: 'Music Production',
+      title: 'FPGA & RTL',
+      tagline: 'RTL · synthesis · timing',
+      items: [
+        { name: 'SystemVerilog', logo: systemverilog, where: 'KFX Engine & ARC4 Decryptor RTL; Digital Systems Design' },
+        { name: 'Quartus', logo: quartus, where: 'FPGA synthesis & timing closure for KFX and ARC4' },
+        { name: 'ModelSim', logo: modelsim, where: 'Self-checking RTL testbenches for ARC4 and KFX' },
+        { name: 'TCL', logo: tcl, where: 'VC Formal setup scripts generated at Synopsys' },
+      ],
+    },
+    {
+      title: 'Simulation & Verification',
+      tagline: 'Pre-silicon · test',
+      items: [
+        { name: 'SystemC / TLM-2.0', logo: systemc, where: 'Pre-silicon models of 3+ IP blocks at Intel' },
+        { name: 'C++', logo: cpp, where: 'Synopsys RTL analysis tool; Intel SystemC models (C++17)' },
+        { name: 'Google Test', logo: googletest, where: 'SystemC model unit tests at Intel' },
+        { name: 'Python', logo: python, where: 'ML model packaging at Synopsys, ICBC automation, ROS2 nodes, scrapers' },
+        { name: 'LSF', logo: lsf, where: 'Compute-farm runs for ML training data at Synopsys' },
+      ],
+    },
+    {
+      title: 'Software & Tooling',
+      tagline: 'Apps · robotics · CI',
+      items: [
+        { name: 'React', logo: react, where: 'ICBC web app; this portfolio' },
+        { name: 'Next.js', logo: nextjs, where: 'UBC Room Finder front end' },
+        { name: 'Supabase', logo: supabase, where: 'UBC Room Finder database and RPCs' },
+        { name: 'PostgreSQL', logo: postgresql, where: 'UBC Room Finder database' },
+        { name: 'Flask', logo: flask, where: 'Backend of the ICBC three-tier web app' },
+        { name: '.NET', logo: netcore, where: 'Single sign-on layer of the ICBC web app' },
+        { name: 'C#', logo: csharp, where: 'ICBC enterprise tooling' },
+        { name: 'ROS2', logo: ros, where: 'MODaN perception, navigation and safety nodes' },
+        { name: 'OpenCV', logo: opencv, where: 'MODaN tennis-ball detection pipeline' },
+        { name: 'GitHub Actions', logo: githubactions, where: 'Docs publishing pipeline at Intel' },
+        { name: 'Git', logo: git, where: 'Version control across every project' },
+        { name: 'Perforce', logo: perforce, where: 'Version control on large internship codebases' },
+        { name: 'JavaScript', logo: js, where: 'Front-end across web projects' },
+        { name: 'HTML', logo: html, where: 'Web UI and portfolio markup' },
+        { name: 'CSS', logo: css, where: 'Responsive layouts and styling' },
+        { name: 'Tailwind', logo: tailwind, where: 'Styling for this site' },
+        { name: 'Java', logo: java, where: 'OOP coursework and projects' },
+        { name: 'Blue Prism', logo: bp, where: 'Supported a team maintaining 30+ ICBC automations' },
+      ],
+    },
+    {
+      title: 'Music & Audio',
       tagline: 'Production · plugins',
       items: [
         { name: 'JUCE', logo: juce, where: 'KirbEqualizer audio plugin' },
@@ -108,28 +164,6 @@ export const techStack = {
         { name: 'Audacity', logo: audacity, where: 'Audio recording and editing' },
         { name: 'DaVinci Resolve', logo: dvr, where: 'Kirbeats video editing' },
         { name: 'Adobe Suite', logo: adobe, where: 'Cover art and media for Kirbeats' },
-      ],
-    },
-    {
-      title: 'Software & Web',
-      tagline: 'Full-stack apps',
-      items: [
-        { name: 'React', logo: react, where: 'ICBC web apps; this portfolio' },
-        { name: 'JavaScript', logo: js, where: 'Front-end across web projects' },
-        { name: 'HTML', logo: html, where: 'Web UI and portfolio markup' },
-        { name: 'CSS', logo: css, where: 'Responsive layouts and styling' },
-        { name: 'Tailwind', logo: tailwind, where: 'Styling for this site' },
-        { name: 'PostgreSQL', logo: postgresql, where: 'UBC Room Finder database' },
-        { name: 'Java', logo: java, where: 'OOP coursework and projects' },
-      ],
-    },
-    {
-      title: 'Automation & Backend',
-      tagline: 'RPA · enterprise',
-      items: [
-        { name: 'C#', logo: csharp, where: 'ICBC enterprise tooling' },
-        { name: '.NET', logo: netcore, where: 'ICBC web and service development' },
-        { name: 'Blue Prism', logo: bp, where: 'ICBC RPA automation (30+ bots)' },
       ],
     },
   ],
@@ -150,7 +184,7 @@ export const sectionDividers = {
 // sitting above the "Keep exploring" navigation cards.
 export const contactBand = {
   heading: 'Reach out, or keep exploring',
-  body: 'Open to internships & new-grad roles. Drop me a line.',
+  body: 'Open to new-grad roles starting Sept 2027. Drop me a line.',
   ctaLabel: 'Get in touch',
   ctaTo: '/contact',
 };
