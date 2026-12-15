@@ -26,7 +26,7 @@ export const careerTimeline = [
     logo: companyLogos.Intel,
     subtitle: 'System Simulation Engineer Intern · Pre-Silicon Modelling & Firmware',
     bullets: [
-      'Built untimed SystemC/TLM-2.0 (C++17) models of {3+ IP blocks}, enabling firmware development {12+ months before hardware} with tests running {10x faster} than emulation.',
+      'Built untimed SystemC/TLM-2.0 (C++17) models of {3+ IP blocks}, so firmware development could start before hardware, unblocking power-management and reset flows.',
       'Wrote bare-metal C power-management firmware coordinating voltage and frequency changes across {3 IPs} via asynchronous IPC, closing design-spec gaps with architects.',
       'Validated {8 firmware features} with {200+ tests} (Google Test, Unity/CMock), debugging 10 bugs in owned features (4 self-found).',
       'Led an AI agent skill and a Python/GitHub Actions pipeline publishing {100+ doc pages}, used by 10+ engineers.',
