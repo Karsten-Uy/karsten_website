@@ -1,10 +1,18 @@
 import { useRef, useEffect, useLayoutEffect, useState, lazy, Suspense } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import styles from './style';
 import './index.css';
 
 import Home from './pages/Home';
 import { Navbar, Footer, PostFooterHome, CaveStalactites } from './components';
+import ErrorBoundary from './components/ErrorBoundary';
+
+// Shown while a lazily-loaded page's chunk downloads (instead of a blank area).
+const PageLoading = () => (
+  <p className="font-source-code-pro text-lg text-[#5ce1e6] pixel-shadow animate-pulse" role="status">
+    Loading…
+  </p>
+);
 import { kirbyfloating, rocks, grass, caveBG } from './assets';
 import { pageConfig, DEFAULT_PAGE, location as siteLocation } from './data/siteConfig';
 
@@ -13,7 +21,6 @@ import { pageConfig, DEFAULT_PAGE, location as siteLocation } from './data/siteC
 const About = lazy(() => import('./pages/About'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Experience = lazy(() => import('./pages/Experience'));
-const Contact = lazy(() => import('./pages/Contact'));
 const Page404 = lazy(() => import('./pages/Page404'));
 
 // Flickering stars scattered across the header. Positions are fixed (so they
@@ -290,7 +297,8 @@ const AppContent = () => {
         <div className={['flex-grow flex flex-col relative justify-center'].join(' ')}>
           <div className='flex items-center justify-center flex-grow relative'>
             <div className='relative justify-start items-center'  style={{ zIndex: 5 }}>
-              <Suspense fallback={null}>
+              <ErrorBoundary resetKey={location.pathname}>
+              <Suspense fallback={<PageLoading />}>
                 <Routes>
                   <Route path="/" index element={<Home />} />
                   <Route path="/home" element={<Home />} />
@@ -301,10 +309,12 @@ const AppContent = () => {
                   } />
                   <Route path="/experience" element={<Experience />} />
                   <Route path="/projects" element={<Projects />} />
-                  <Route path="/contact" element={<Contact />} />
+                  {/* Old /contact links: the details now live in the footer. */}
+                  <Route path="/contact" element={<Navigate to="/" replace />} />
                   <Route path="/*" element={<Page404 />} />
                 </Routes>
               </Suspense>
+              </ErrorBoundary>
 
               {/* Scroll Down Component */}
               {isHomePage && (

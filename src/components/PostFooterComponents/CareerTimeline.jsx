@@ -1,4 +1,5 @@
 import { careerTimeline } from '../../data/homeShowcase';
+import { Link } from 'react-router-dom';
 import Bullet from '../Bullet';
 
 const CareerTimeline = () => (
@@ -54,8 +55,9 @@ const CareerTimeline = () => (
 
             <p className="mt-1 mb-3 font-source-code-pro text-base text-white/70 sm:text-lg pixel-shadow">{job.subtitle}</p>
 
+            {/* Home shows the role's `home` highlight bullets; the Experience page keeps every bullet. */}
             <ul className="space-y-1.5 font-source-code-pro text-base text-white/85 sm:text-[17px] pixel-shadow">
-              {job.bullets.map((b, bi) => (
+              {(job.home ? job.home.map((n) => job.bullets[n]) : job.bullets).map((b, bi) => (
                 <li key={bi} className="flex gap-2">
                   <span className="flex-none text-[#5ce1e6]">▸</span>
                   <span><Bullet text={b} /></span>
@@ -78,6 +80,14 @@ const CareerTimeline = () => (
           </div>
         </div>
       ))}
+    </div>
+    <div className="mx-auto mt-4 max-w-5xl text-right">
+      <Link
+        to="/experience"
+        className="font-source-code-pro text-base font-semibold text-[#5ce1e6] pixel-shadow transition-colors duration-200 hover:text-white"
+      >
+        Full experience <span aria-hidden="true">→</span>
+      </Link>
     </div>
   </section>
 );

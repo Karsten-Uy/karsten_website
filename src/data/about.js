@@ -6,6 +6,7 @@
 // without touching the component. The visual style mirrors the home
 // post-footer (cyan accent, dark cards, tool chips).
 
+import { availability, contactInfo } from './siteConfig';
 import karsten from '../assets/karsten.png';
 import eda from '../assets/eda.png';
 import dev from '../assets/dev.png';
@@ -27,7 +28,7 @@ export const aboutPage = {
   // facts a recruiter scans for: role type, start date, school, location.
   chips: [
     { label: 'Open to new-grad roles', dot: true },
-    { label: 'Available Sept 2027' },
+    { label: availability.label, note: availability.note },
     { label: 'UBC Computer Engineering · Nov 2027' },
     { label: 'Vancouver, BC · Canada, US & UK' },
   ],
@@ -100,6 +101,6 @@ export const aboutPage = {
     title: "Let's build something.",
     body: "Got a project at the edge of hardware and sound? I'm listening.",
     label: 'Get in touch',
-    to: '/contact',
+    href: `mailto:${contactInfo.email}`,
   },
 };

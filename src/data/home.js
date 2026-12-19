@@ -1,6 +1,7 @@
 // All home-page content: the hero, the post-footer intro, the "What I Do"
 // cards, and the tech-stack carousel.
 
+import { contactInfo, availability } from './siteConfig';
 import eda from '../assets/eda.png';
 import dev from '../assets/dev.png';
 import sound from '../assets/sound.png';
@@ -32,10 +33,10 @@ import quartus from '../assets/TechLogos/quartus.png';
 import arduino from '../assets/TechLogos/arduino.png';
 import audacity from '../assets/TechLogos/Audacity.png';
 import systemc from '../assets/TechLogos/systemc.png';
-import modelsim from '../assets/TechLogos/modelsim.svg';
+import modelsim from '../assets/TechLogos/modelsim.png';
 import googletest from '../assets/TechLogos/googletest.svg';
 import unity from '../assets/TechLogos/unity.png';
-import tcl from '../assets/TechLogos/tcl.svg';
+import tcl from '../assets/TechLogos/tcl.png';
 import lsf from '../assets/TechLogos/lsf.svg';
 import perforce from '../assets/TechLogos/perforce.svg';
 import githubactions from '../assets/TechLogos/githubactions.svg';
@@ -177,16 +178,18 @@ export const techStack = {
 export const sectionDividers = {
   about: { level: 1, total: 3, eyebrow: 'Who I Am', title: 'About' },
   experience: { level: 2, total: 3, eyebrow: 'The Work', title: 'Experience' },
-  contact: { level: 3, total: 3, eyebrow: "Let's Connect", title: 'Contact' },
+  contact: { level: 3, total: 3, eyebrow: "What's next", title: "Let's talk" },
 };
 
 // Closing contact band that opens the 03 section — a centered call to reach out,
 // sitting above the "Keep exploring" navigation cards.
 export const contactBand = {
   heading: 'Reach out, or keep exploring',
-  body: 'Open to new-grad roles starting Sept 2027. Drop me a line.',
+  // Rendered as "<body> <availability.short>" with the asterisk note on hover.
+  body: 'Open to new-grad roles',
+  availability,
   ctaLabel: 'Get in touch',
-  ctaTo: '/contact',
+  ctaHref: `mailto:${contactInfo.email}`,
 };
 
 // The last band on the home page, sending visitors to the three main

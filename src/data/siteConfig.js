@@ -11,7 +11,6 @@ import resumePdf from '../assets/resume.pdf';
 import mountainsBG from '../assets/mountainsBG.gif';
 import levelBG from '../assets/levelBG.gif';
 import mountainBG from '../assets/mountainBG.gif';
-import skyBG from '../assets/skybg.gif';
 
 // Brand / identity shown in the navbar.
 export const brand = {
@@ -19,10 +18,19 @@ export const brand = {
   alt: 'karsten logo',
 };
 
-// Contact details used by the footer and contact page.
+// Contact details used by the footer and the email call-to-action buttons.
 export const contactInfo = {
   email: 'karsten.uy@gmail.com',
   resumeUrl: resumePdf,
+};
+
+// Start date, used by the About chip, the footer and the home contact band.
+// `note` is the hover/focus explanation behind the asterisk.
+export const availability = {
+  label: 'Available Oct 2027*',
+  short: 'from Oct 2027*',
+  note:
+    "Classes end Aug 2027, then a short break. Roles that need a visa will most likely need to wait for my graduation in Nov 2027.",
 };
 
 // Shown in the home page post-footer.
@@ -34,7 +42,6 @@ export const navLinks = [
   { id: 'about', title: 'About' },
   { id: 'experience', title: 'Experience' },
   // { id: 'projects', title: 'Projects' },
-  { id: 'contact', title: 'Contact' },
 ];
 
 export const socialMedia = [
@@ -54,6 +61,5 @@ export const pageConfig = {
   '/home': { background: mountainsBG, showOverlay: false, isHome: true },
   '/about': { background: levelBG, showOverlay: true, darken: 0.45, isHome: false },
   '/experience': { background: mountainBG, showOverlay: true, darken: 0.3, isHome: false },
-  '/contact': { background: skyBG, showOverlay: true, isHome: false },
   // '/projects' and unknown paths fall through to DEFAULT_PAGE (mountainsBG, no overlay).
 };

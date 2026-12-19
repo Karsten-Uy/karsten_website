@@ -25,6 +25,8 @@ export const careerTimeline = [
     company: 'Intel',
     logo: companyLogos.Intel,
     subtitle: 'System Simulation Engineer Intern · Pre-Silicon Modelling & Firmware',
+    // `home`: indexes of the bullets shown on the home timeline (the Experience page shows all).
+    home: [0, 1],
     bullets: [
       'Implemented power-state, reset, and backpressure behavior in untimed {SystemC/TLM-2.0} (C++17) IP models, letting firmware teams test power-management and reset flows {6+ months before hardware was available}.',
       'Wrote {bare-metal C} power-management firmware coordinating voltage and frequency changes between IPs via asynchronous IPC, working with architects to close design-spec gaps.',
@@ -40,6 +42,7 @@ export const careerTimeline = [
     company: 'Synopsys Inc.',
     logo: companyLogos.Synopsys,
     subtitle: 'Software Engineer Intern · Formal Verification Tooling',
+    home: [0, 2],
     bullets: [
       'Built an ML-driven formal verification flow, running designs {20K+ times} on LSF farms to train models that lifted coverage {up to 8x} and cut runtime {up to 4.5x} across 7 VC Formal apps.',
       'Extended a C++ RTL analysis tool to generate TCL setup scripts, sped up its extractor {1.5x}, and packaged its Python ML models with PyInstaller behind CLI and GUI workflows.',
@@ -54,6 +57,7 @@ export const careerTimeline = [
     company: 'ICBC',
     logo: companyLogos.ICBC,
     subtitle: 'Software Developer Intern · Automation & Web Apps',
+    home: [0],
     bullets: [
       'Main backend developer on a three-tier React, .NET and Flask app in a {team of 5}, replacing a legacy Excel system with role-based access via Active Directory.',
       "Built a Python automation for secure file transfers across departments' enterprise systems.",

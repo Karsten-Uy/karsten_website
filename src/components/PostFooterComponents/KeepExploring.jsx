@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { contactBand, keepExploring } from '../../data/home';
+import HoverNote from '../HoverNote';
 
 // Closing 03 band. Opens with a centered call to reach out (the contact band),
 // then a compact row of navigation cards pointing to the site's three main
@@ -11,15 +12,18 @@ const KeepExploring = () => (
     <div className="mb-10 text-center">
       <h2 className="text-3xl font-bold text-white sm:text-4xl pixel-shadow">{contactBand.heading}</h2>
       <p className="mx-auto mt-3 max-w-xl font-source-code-pro text-base text-white/70 sm:text-lg">
-        {contactBand.body}
+        {contactBand.body}{' '}
+        <HoverNote note={contactBand.availability.note} placement="top" className="text-[#5ce1e6]">
+          {contactBand.availability.short}
+        </HoverNote>
       </p>
       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="mt-6 inline-block">
-        <Link
-          to={contactBand.ctaTo}
+        <a
+          href={contactBand.ctaHref}
           className="inline-flex items-center gap-2 rounded-lg bg-blue-gradient px-7 py-3 font-source-code-pro text-base font-semibold text-black transition-colors duration-200 hover:bg-none hover:bg-[#0b0f1f] hover:text-[#5ce1e6]"
         >
           {contactBand.ctaLabel} <span aria-hidden="true">→</span>
-        </Link>
+        </a>
       </motion.div>
     </div>
 

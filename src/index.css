@@ -1,6 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 @tailwind base;
+
+/* Departure Mono (pixel, @fontsource) for headers, CRT terminal font (Tailwind `sans`) for the rest.
+   Both ship one weight only: font-synthesis:none stops faux-bold smearing. */
+@layer base {
+  h1, h2, h3, h4, .pause-title {
+    font-family: 'Departure Mono', monospace;
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.3;
+  }
+  body {
+    font-synthesis: none;
+  }
+}
+
 @tailwind components;
 @tailwind utilities;
 
@@ -417,7 +432,7 @@ Pixel boxes
   height: 44px;
   display: grid;
   place-items: center;
-  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-family: 'VT323', monospace;
   font-size: 22px;
   line-height: 1;
   color: #7de7eb;
@@ -463,7 +478,7 @@ Pixel boxes
   display: flex;
   flex-direction: column;
   gap: 14px;
-  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-family: 'VT323', monospace;
 }
 
 .pause-title {
@@ -498,7 +513,7 @@ Pixel boxes
   width: 100%;
   min-height: 60px;
   padding: 0 18px;
-  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-family: 'VT323', monospace;
   font-size: 24px;
   letter-spacing: 1px;
   text-align: left;

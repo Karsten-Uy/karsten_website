@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { aboutPage } from '../data/about';
 import { pageFade } from '../utils/motion';
+import HoverNote from '../components/HoverNote';
 
 // Narrative-scroll About page. Reuses the home post-footer's visual language
 // (cyan accent, dark rounded cards that lift + flip to cyan on hover, tool
@@ -46,17 +47,27 @@ const About = () => (
             {intro}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            {chips.map((c) => (
-              <span
-                key={c.label}
-                className="inline-flex items-center gap-2 rounded-full border border-[#5ce1e6]/40 bg-[#0b0f1f]/50 px-3 py-1 font-source-code-pro text-sm text-[#7de7eb] transition-colors duration-200 group-hover:border-black/40 group-hover:bg-black/5 group-hover:text-black"
-              >
-                {c.dot && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#5ce1e6] shadow-[0_0_6px_#5ce1e6] transition-colors duration-200 group-hover:bg-black group-hover:shadow-none" />
-                )}
-                {c.label}
-              </span>
-            ))}
+            {chips.map((c) => {
+              const chip = (
+                <span
+                  key={c.label}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#5ce1e6]/40 bg-[#0b0f1f]/50 px-3 py-1 font-source-code-pro text-sm text-[#7de7eb] transition-colors duration-200 group-hover:border-black/40 group-hover:bg-black/5 group-hover:text-black"
+                >
+                  {c.dot && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#5ce1e6] shadow-[0_0_6px_#5ce1e6] transition-colors duration-200 group-hover:bg-black group-hover:shadow-none" />
+                  )}
+                  {c.label}
+                </span>
+              );
+              // Chips with a `note` (e.g. the start-date asterisk) explain themselves on hover/focus.
+              return c.note ? (
+                <HoverNote key={c.label} note={c.note}>
+                  {chip}
+                </HoverNote>
+              ) : (
+                chip
+              );
+            })}
           </div>
         </div>
       </div>
@@ -160,9 +171,9 @@ const About = () => (
       </div>
     </section>
 
-    {/* 4 — Closing call to action. The whole block is the link to contact. */}
-    <Link
-      to={cta.to}
+    {/* 4 — Closing call to action. The whole block is an email link. */}
+    <a
+      href={cta.href}
       className={`flex flex-col items-start justify-between gap-5 rounded-3xl border border-white/10 bg-[#222a47]/55 p-6 backdrop-blur-sm hover:scale-[1.01] hover:shadow-[0_0_36px_rgba(92,225,230,0.5)] sm:flex-row sm:items-center sm:p-9 ${PANEL_HOVER}`}
     >
       <div>
@@ -180,7 +191,7 @@ const About = () => (
       >
         {cta.label} <span aria-hidden="true">→</span>
       </motion.span>
-    </Link>
+    </a>
   </motion.div>
 );
 

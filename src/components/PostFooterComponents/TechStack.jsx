@@ -67,8 +67,8 @@ const TechStack = () => {
                   .join(' ')}
               >
                 {item.logo ? (
-                  <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-white p-1">
-                    <img src={item.logo} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                  <span className="grid h-6 w-6 flex-none place-items-center overflow-hidden rounded-full bg-white p-1">
+                    <img src={item.logo} alt="" loading="lazy" decoding="async" className="h-full min-h-0 w-full min-w-0 object-contain" />
                   </span>
                 ) : (
                   // No logo yet: a monogram disc in the accent colour.

@@ -66,7 +66,7 @@ const CentreBlock = () => {
           <p className="text-left font-source-code-pro font-semibold uppercase tracking-[0.25em] text-white text-sm sm:text-base mb-2 pixel-shadow">
             {hero.eyebrow}
           </p>
-          <h1 className="text-left font-source-code-pro font-bold text-white md:mr-10 md:text-[80px] text-[50px] leading-[1.05] mb-3 sm:mb-5 pixel-shadow">
+          <h1 className="text-left font-source-code-pro font-bold text-white md:mr-10 md:text-[68px] text-[38px] leading-[1.15] mb-3 sm:mb-5 pixel-shadow">
             {hero.name.first}{' '}
             <span className="text-[#5ce1e6]">&ldquo;{hero.name.nick}&rdquo;</span>{' '}
             {hero.name.last}

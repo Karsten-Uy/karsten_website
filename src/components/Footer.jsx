@@ -1,5 +1,6 @@
 import styles from "../style";
-import { socialMedia, contactInfo } from "../data/siteConfig";
+import { socialMedia, contactInfo, availability } from "../data/siteConfig";
+import HoverNote from "./HoverNote";
 import { motion } from 'framer-motion';
 import { email } from '../assets';
 
@@ -51,6 +52,16 @@ const Footer = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Availability — start date; the asterisk note opens upward on hover/focus. */}
+        <HoverNote
+          note={availability.note}
+          placement="top"
+          className="mb-4 sm:mb-0 z-20 rock-surface text-xs py-2 px-4 text-white pixel-shadow"
+        >
+          <span className="h-2 w-2 flex-none rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+          Open to new-grad roles · {availability.short}
+        </HoverNote>
 
         {/* Email Button with Motion */}
         <motion.div
