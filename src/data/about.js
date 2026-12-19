@@ -22,7 +22,7 @@ export const aboutPage = {
   // "Engineering the sounds of tomorrow" (mirrors the home About panel).
   title: { lead: 'Firmware and FPGAs for ', accent: 'audio', tail: ' hardware' },
   intro:
-    'I build the firmware and FPGA logic inside audio hardware: bare-metal C and pre-silicon SystemC models at Intel, real-time fixed-point DSP in RTL on my own time.',
+    'I build the firmware and FPGA logic inside audio hardware: most recently bare-metal C and pre-silicon SystemC models at Intel, real-time fixed-point DSP in RTL on my own time.',
   // Status pills under the intro. `dot: true` adds a glowing LED. These are the
   // facts a recruiter scans for: role type, start date, school, location.
   chips: [
@@ -36,7 +36,7 @@ export const aboutPage = {
   story: {
     eyebrow: 'My Story',
     paragraphs: [
-      'At Intel I write bare-metal C power-management firmware and the SystemC models it runs on before the silicon exists. Before that I built ML-driven formal verification tooling at Synopsys. On my own I built KFX, a 12-stage audio effects engine in SystemVerilog with sub-millisecond latency, because I wanted to hear my own DSP through an amp.',
+      'At Intel I wrote bare-metal C power-management firmware and worked on the SystemC models it ran on before the silicon existed. Before that I built ML-driven formal verification tooling at Synopsys. On my own I built KFX, a 12-stage audio effects engine in SystemVerilog with sub-millisecond latency, because I wanted to hear my own DSP through an amp.',
       "I've played guitar and bass for 10+ years and still perform live. I've crewed 10+ shows and run front-of-house for one, so I know what fails on stage: latency, noise, and gear that crashes at the wrong moment. That's the hardware I want to build. Off the clock you'll catch me gigging, producing, biking, or over-engineering a side project.",
     ],
   },
@@ -47,7 +47,7 @@ export const aboutPage = {
     stats: [
       { value: '<1 ms', label: 'KFX audio latency' },
       { value: '200+', label: 'Firmware tests at Intel' },
-      { value: '3', label: 'IP blocks modelled at Intel' },
+      { value: '6+ mo', label: 'Firmware tested before hardware' },
       { value: '10+ yrs', label: 'Playing guitar & bass' },
     ],
     workedWithHeading: 'Worked with',

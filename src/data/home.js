@@ -74,7 +74,7 @@ export const projectsCta = { label: 'View full experience', to: '/experience' };
 // Post-footer intro band (AboutHomePage).
 export const aboutIntro = {
   title: 'Firmware and FPGAs for audio hardware',
-  body: 'I build the firmware and FPGA logic inside audio hardware: bare-metal C and pre-silicon SystemC models at Intel, real-time fixed-point DSP in RTL on my own time. A guitarist and bassist who has run front-of-house, I build gear the way a musician needs it — low-latency and reliable on stage.',
+  body: 'I build the firmware and FPGA logic inside audio hardware: most recently bare-metal C and pre-silicon SystemC models at Intel, real-time fixed-point DSP in RTL on my own time. A guitarist and bassist who has run front-of-house, I build gear the way a musician needs it — low-latency and reliable on stage.',
   ctaLabel: 'Learn more',
   ctaTo: '/about',
 };
@@ -123,7 +123,7 @@ export const techStack = {
       title: 'Simulation & Verification',
       tagline: 'Pre-silicon · test',
       items: [
-        { name: 'SystemC / TLM-2.0', logo: systemc, where: 'Pre-silicon models of 3 IP blocks at Intel' },
+        { name: 'SystemC / TLM-2.0', logo: systemc, where: 'Pre-silicon IP models at Intel' },
         { name: 'C++', logo: cpp, where: 'Synopsys RTL analysis tool; Intel SystemC models (C++17)' },
         { name: 'Google Test', logo: googletest, where: 'SystemC model unit tests at Intel' },
         { name: 'Python', logo: python, where: 'ML model packaging at Synopsys, ICBC automation, ROS2 nodes, scrapers' },

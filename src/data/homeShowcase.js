@@ -5,7 +5,7 @@
 // touching the long-form data used elsewhere.
 //
 // In a bullet, wrap a stat in {curly braces} to render it as a highlighted chip,
-// e.g. "Validated 8 firmware features with {200+ tests}".
+// e.g. "Validated firmware features with {200+ tests}".
 //
 // featuredWork fields: the home grid reads {summary, tags, cta, thumb}; the
 // Experience bands additionally read {blurb, badge, actions} for the wider,
@@ -26,14 +26,14 @@ export const careerTimeline = [
     logo: companyLogos.Intel,
     subtitle: 'System Simulation Engineer Intern · Pre-Silicon Modelling & Firmware',
     bullets: [
-      'Built untimed SystemC/TLM-2.0 (C++17) models of {3 IP blocks}, so firmware development could start before hardware, unblocking power-management and reset flows.',
-      'Wrote bare-metal C power-management firmware coordinating voltage and frequency changes across {3 IPs} via asynchronous IPC, closing design-spec gaps with architects.',
-      'Validated {8 firmware features} with {200+ tests} (Google Test, Unity/CMock), debugging 10 bugs in owned features (4 self-found).',
-      'Led an AI agent skill and a Python/GitHub Actions pipeline publishing {100+ doc pages}, used by 10+ engineers.',
+      'Implemented power-state, reset, and backpressure behavior in untimed {SystemC/TLM-2.0} (C++17) IP models, letting firmware teams test power-management and reset flows {6+ months before hardware was available}.',
+      'Wrote {bare-metal C} power-management firmware coordinating voltage and frequency changes between IPs via asynchronous IPC, working with architects to close design-spec gaps.',
+      'Validated firmware features with {200+ tests} using Bazel, Google Test, and Unity/CMock, and caught the validation infrastructure silently skipping a class of errors, escalating it and scoping the fix with the modeling team.',
+      'Led an AI agent skill and a Python/GitHub Actions CI pipeline publishing {100+ doc pages} for the modeling team.',
     ],
     tags: ['SystemC', 'C++17', 'C', 'Bazel'],
-    period: 'May 2026 – Present',
-    current: true,
+    period: 'May – Dec 2026',
+    current: false,
   },
   {
     id: 'synopsys',
@@ -42,8 +42,8 @@ export const careerTimeline = [
     subtitle: 'Software Engineer Intern · Formal Verification Tooling',
     bullets: [
       'Built an ML-driven formal verification flow, running designs {20K+ times} on LSF farms to train models that lifted coverage {up to 8x} and cut runtime {up to 4.5x} across 7 VC Formal apps.',
-      'Extended a C++ RTL analysis tool to generate TCL setup scripts, sped up its extractor {1.5x}, and built CLI + GUI workflows for {10+ tool flows}.',
-      "Created the tool's first regression suite of {100+ designs} (previously 3, one taking 300 hours), catching a non-deterministic optimization before merge.",
+      'Extended a C++ RTL analysis tool to generate TCL setup scripts, sped up its extractor {1.5x}, and packaged its Python ML models with PyInstaller behind CLI and GUI workflows.',
+      "Created the tool's first regression suite of {100+ designs} (previously 3, one taking 300 hours), exposing and reverting a non-deterministic optimization before merge.",
     ],
     tags: ['C++', 'Python', 'Linux', 'TCL'],
     period: 'Jan – Aug 2025',
