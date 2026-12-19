@@ -3,10 +3,10 @@
 import menu from "./menu.svg";
 import close from "./close.svg";
 import email from './email.png';
-import kirbyfloating from './kirby.gif';
+import kirbyfloating from './kirby.webp';
 import rocks from './rocks.png';
 import grass from './grass3.png';
-import caveBG from './caveBG.gif';
+import caveBG from './caveBG.webp';
 
 export {
   menu,

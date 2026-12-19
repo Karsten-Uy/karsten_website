@@ -11,9 +11,9 @@
 // Experience bands additionally read {blurb, badge, actions} for the wider,
 // more detail-forward layout.
 
-import ubcroomfinder from '../assets/ubc_room_finder.png';
-import arc4Thumb from '../assets/arc4.jpg';
-import modanThumb from '../assets/modan.png';
+import ubcroomfinder from '../assets/ubc_room_finder.webp';
+import arc4Thumb from '../assets/arc4.webp';
+import modanThumb from '../assets/modan.webp';
 import { companyLogos } from './companyLogos';
 
 const ytThumb = (id) => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;

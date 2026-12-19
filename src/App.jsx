@@ -19,7 +19,6 @@ import { pageConfig, DEFAULT_PAGE, location as siteLocation } from './data/siteC
 // Route components are code-split so each page's JS loads only when visited.
 // Home stays eager since it's the landing route.
 const About = lazy(() => import('./pages/About'));
-const Projects = lazy(() => import('./pages/Projects'));
 const Experience = lazy(() => import('./pages/Experience'));
 const Page404 = lazy(() => import('./pages/Page404'));
 
@@ -308,7 +307,7 @@ const AppContent = () => {
                     </div>
                   } />
                   <Route path="/experience" element={<Experience />} />
-                  <Route path="/projects" element={<Projects />} />
+                  <Route path="/projects" element={<Navigate to="/experience" replace />} />
                   {/* Old /contact links: the details now live in the footer. */}
                   <Route path="/contact" element={<Navigate to="/" replace />} />
                   <Route path="/*" element={<Page404 />} />

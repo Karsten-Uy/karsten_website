@@ -8,9 +8,9 @@ import karstenLogo from '../assets/karstenLogo_pixel_art.png';
 import resumePdf from '../assets/resume.pdf';
 
 // Page background images.
-import mountainsBG from '../assets/mountainsBG.gif';
-import levelBG from '../assets/levelBG.gif';
-import mountainBG from '../assets/mountainBG.gif';
+import mountainsBG from '../assets/mountainsBG.webp';
+import levelBG from '../assets/levelBG.webp';
+import mountainBG from '../assets/mountainBG.webp';
 
 // Brand / identity shown in the navbar.
 export const brand = {
@@ -41,7 +41,6 @@ export const navLinks = [
   { id: 'home', title: 'Home' },
   { id: 'about', title: 'About' },
   { id: 'experience', title: 'Experience' },
-  // { id: 'projects', title: 'Projects' },
 ];
 
 export const socialMedia = [
@@ -61,5 +60,5 @@ export const pageConfig = {
   '/home': { background: mountainsBG, showOverlay: false, isHome: true },
   '/about': { background: levelBG, showOverlay: true, darken: 0.45, isHome: false },
   '/experience': { background: mountainBG, showOverlay: true, darken: 0.3, isHome: false },
-  // '/projects' and unknown paths fall through to DEFAULT_PAGE (mountainsBG, no overlay).
+  // Unknown paths fall through to DEFAULT_PAGE (mountainsBG, no overlay).
 };

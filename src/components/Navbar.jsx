@@ -1,7 +1,7 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 import { close, menu } from '../assets';
 import { navLinks, brand, socialMedia, contactInfo } from '../data/siteConfig';
@@ -66,19 +66,19 @@ const Navbar = () => {
 
   return (
     <nav className="w-full flex py-2 justify-between items-center navbar relative sm:px-20 px-2">
-      {/* Wrap the logo with motion.div */}
-      <motion.div
+      {/* Wrap the logo with m.div */}
+      <m.div
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
       >
         <Link to="/">
           <img src={brand.logo} alt={brand.alt} className="w-[70px]" />
         </Link>
-      </motion.div>
+      </m.div>
 
       <ul className="list-none sm:flex text-xs hidden justify-end items-center flex-1">
         {navLinks.map((nav, index) => (
-          <motion.li
+          <m.li
             key={nav.id}
             variants={linkVariants}
             whileHover="hover"
@@ -91,7 +91,7 @@ const Navbar = () => {
             <Link to={`/${nav.id}`} className="text-white">
               {nav.title}
             </Link>
-          </motion.li>
+          </m.li>
         ))}
       </ul>
 
@@ -115,7 +115,7 @@ const Navbar = () => {
         {createPortal(
           <AnimatePresence>
             {toggle && (
-              <motion.div
+              <m.div
                 className="pause-menu fixed inset-0 z-[100] flex items-center justify-center"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -141,7 +141,7 @@ const Navbar = () => {
                 </button>
 
                 {/* Taps inside the panel must not close the menu. */}
-                <motion.div
+                <m.div
                 className="pause-panel"
                 variants={panelVariants}
                 initial="hidden"
@@ -149,15 +149,15 @@ const Navbar = () => {
                 exit="exit"
                 onClick={(e) => e.stopPropagation()}
               >
-                <motion.div className="pause-title" variants={itemVariants}>
+                <m.div className="pause-title" variants={itemVariants}>
                   <span className="pause-led" aria-hidden="true" />
                   <span>❚❚ PAUSED</span>
-                </motion.div>
+                </m.div>
 
                 {navLinks.map((nav) => {
                   const isActive = currentId === nav.id;
                   return (
-                    <motion.button
+                    <m.button
                       key={nav.id}
                       type="button"
                       variants={itemVariants}
@@ -171,11 +171,11 @@ const Navbar = () => {
                       <span className="pause-row-chevron" aria-hidden="true">
                         {'>'}
                       </span>
-                    </motion.button>
+                    </m.button>
                   );
                 })}
 
-                <motion.div className="pause-foot" variants={itemVariants}>
+                <m.div className="pause-foot" variants={itemVariants}>
                   <div className="pause-jacks">
                     {socialMedia.map((s) => (
                       <a
@@ -212,9 +212,9 @@ const Navbar = () => {
                       </svg>
                     </a>
                   </div>
-                </motion.div>
-              </motion.div>
-            </motion.div>
+                </m.div>
+              </m.div>
+            </m.div>
             )}
           </AnimatePresence>,
           document.body

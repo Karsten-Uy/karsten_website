@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { featuredWork } from '../../data/homeShowcase';
 import { projectsCta } from '../../data/home';
 import ThumbPlaceholder from '../ThumbPlaceholder';
@@ -102,14 +102,14 @@ const FeaturedWork = () => {
       </div>
 
       <div className="mt-6 flex justify-center">
-        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
+        <m.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
           <Link
             to={projectsCta.to}
             className="inline-flex items-center gap-2 rounded-lg bg-blue-gradient px-7 py-3 font-source-code-pro text-base font-semibold text-black transition-colors duration-200 hover:bg-none hover:bg-[#0b0f1f] hover:text-[#5ce1e6]"
           >
             {projectsCta.label} <span aria-hidden="true">→</span>
           </Link>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Summary tooltip that follows the cursor. Rendered to <body> via a portal

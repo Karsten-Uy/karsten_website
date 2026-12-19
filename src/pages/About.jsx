@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { aboutPage } from '../data/about';
 import { pageFade } from '../utils/motion';
 import HoverNote from '../components/HoverNote';
@@ -18,7 +18,7 @@ const PANEL_HOVER =
   'group cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:bg-[#5ce1e6]';
 
 const About = () => (
-  <motion.div
+  <m.div
     {...pageFade}
     className="mx-auto w-[min(92vw,1024px)] space-y-12 py-8 text-left sm:py-12"
   >
@@ -184,15 +184,15 @@ const About = () => (
           {cta.body}
         </p>
       </div>
-      <motion.span
+      <m.span
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         className="inline-flex flex-none items-center gap-1 rounded-lg bg-blue-gradient px-6 py-3 font-source-code-pro text-base font-semibold text-black transition-colors duration-200 group-hover:bg-none group-hover:bg-[#0b0f1f] group-hover:text-[#5ce1e6]"
       >
         {cta.label} <span aria-hidden="true">→</span>
-      </motion.span>
+      </m.span>
     </a>
-  </motion.div>
+  </m.div>
 );
 
 export default About;

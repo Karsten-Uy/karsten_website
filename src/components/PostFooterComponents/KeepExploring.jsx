@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { contactBand, keepExploring } from '../../data/home';
 import HoverNote from '../HoverNote';
 
@@ -17,14 +17,14 @@ const KeepExploring = () => (
           {contactBand.availability.short}
         </HoverNote>
       </p>
-      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="mt-6 inline-block">
+      <m.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="mt-6 inline-block">
         <a
           href={contactBand.ctaHref}
           className="inline-flex items-center gap-2 rounded-lg bg-blue-gradient px-7 py-3 font-source-code-pro text-base font-semibold text-black transition-colors duration-200 hover:bg-none hover:bg-[#0b0f1f] hover:text-[#5ce1e6]"
         >
           {contactBand.ctaLabel} <span aria-hidden="true">→</span>
         </a>
-      </motion.div>
+      </m.div>
     </div>
 
     {/* Keep exploring — compact navigation cards */}

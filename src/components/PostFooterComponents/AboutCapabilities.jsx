@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { aboutIntro, whatIDo } from '../../data/home';
-import karsten from '../../assets/karsten.png';
+import karsten from '../../assets/karsten.webp';
 
 // Two stacked sections: a boxed "About" intro panel (the one faded box kept on
 // the home post-footer), and a flat "What I Do" capability list — one row per
@@ -31,11 +31,11 @@ const AboutCapabilities = () => (
             <h2 className="text-3xl font-bold leading-tight text-white transition-colors duration-200 group-hover:text-black sm:text-4xl">{aboutIntro.title}</h2>
             <p className="mt-2 font-source-code-pro text-base text-white/70 transition-colors duration-200 group-hover:text-black/80 sm:text-lg">{aboutIntro.body}</p>
           </div>
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="flex-none">
+          <m.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="flex-none">
             <span className="inline-flex items-center gap-1 rounded-lg bg-blue-gradient px-5 py-3 font-source-code-pro text-base font-semibold text-black transition-colors duration-200 group-hover:bg-none group-hover:bg-[#0b0f1f] group-hover:text-[#5ce1e6]">
               {aboutIntro.ctaLabel} <span aria-hidden="true">→</span>
             </span>
-          </motion.div>
+          </m.div>
         </div>
       </Link>
     </section>

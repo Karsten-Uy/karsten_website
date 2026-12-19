@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { careerTimeline, featuredWork } from '../data/homeShowcase';
 import { pageFade } from '../utils/motion';
 import Bullet from '../components/Bullet';
@@ -83,7 +83,7 @@ const SectionHeader = ({ icon, title, count, className = '' }) => (
 );
 
 const Experience = () => (
-  <motion.div
+  <m.div
     {...pageFade}
     className="mx-auto w-[min(94vw,1120px)] py-8 text-left sm:py-12"
   >
@@ -279,7 +279,7 @@ const Experience = () => (
         </div>
       </div>
     </section>
-  </motion.div>
+  </m.div>
 );
 
 export default Experience;

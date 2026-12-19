@@ -1,7 +1,7 @@
 import styles from "../style";
 import { socialMedia, contactInfo, availability } from "../data/siteConfig";
 import HoverNote from "./HoverNote";
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { email } from '../assets';
 
 const Footer = () => {
@@ -16,7 +16,7 @@ const Footer = () => {
     <section className={`${styles.flexCenter} py-4  px-8 flex-col mt-auto`}>
       <div className="w-full flex flex-col sm:flex-row justify-between items-center ">
         {/* Resume Button with Motion — hidden < 768px (lives in the mobile pause menu). */}
-        <motion.div
+        <m.div
           whileHover="hover"
           variants={hoverVariants}
           className="hidden sm:block mb-6 sm:mb-0 z-10"
@@ -29,12 +29,12 @@ const Footer = () => {
           >
             Resume
           </a>
-        </motion.div>
+        </m.div>
 
         {/* Social Media Icons — hidden < 768px (live in the mobile pause menu). */}
         <div className="hidden sm:flex flex-wrap justify-center gap-3 mb-4 sm:mb-0 ">
           {socialMedia.map((social) => (
-            <motion.div
+            <m.div
               key={social.id}
               whileHover="hover"
               variants={hoverVariants}
@@ -49,7 +49,7 @@ const Footer = () => {
                   className="w-[25px] h-[25px] object-contain cursor-pointer"
                 />
               </a>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
@@ -64,7 +64,7 @@ const Footer = () => {
         </HoverNote>
 
         {/* Email Button with Motion */}
-        <motion.div
+        <m.div
           whileHover="hover"
           variants={hoverVariants}
           className="sm:mb-0"
@@ -76,7 +76,7 @@ const Footer = () => {
             <img src={email} alt="Email Icon" loading="lazy" decoding="async" className="w-[25px] h-[15px] mr-2" />
             {contactInfo.email}
           </a>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

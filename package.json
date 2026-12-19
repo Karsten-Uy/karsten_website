@@ -13,12 +13,11 @@
   },
   "dependencies": {
     "@fontsource/departure-mono": "^5.2.2",
-    "dejavu-fonts-ttf": "^2.37.3",
+    "@fontsource/vt323": "^5.3.1",
     "framer-motion": "^10.17.9",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.21.1",
-    "typeface-source-code-pro": "^1.1.13"
+    "react-router-dom": "^6.21.1"
   },
   "devDependencies": {
     "@types/react": "^18.2.43",

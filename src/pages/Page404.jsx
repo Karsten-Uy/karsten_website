@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import styles from '../style';
 import { notFound } from '../data/notFound';
@@ -8,7 +8,7 @@ const Page404 = () => {
   return (
     <div className={styles.flexStart}>
       <div className={styles.boxWidth}>
-        <motion.div {...pageFade}>
+        <m.div {...pageFade}>
           <section className={`flex justify-center items-center ${styles.paddingY}`}>
             <div className="flex flex-col items-center xl:px-0 sm:px-16 px-6">
               <div className={`flex flex-col items-center py-[60px] px-[60px] bg-discount-gradient rounded-[10px]`}>
@@ -33,7 +33,7 @@ const Page404 = () => {
               </div>
             </div>
           </section>
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );

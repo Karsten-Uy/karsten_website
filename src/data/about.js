@@ -7,7 +7,7 @@
 // post-footer (cyan accent, dark cards, tool chips).
 
 import { availability, contactInfo } from './siteConfig';
-import karsten from '../assets/karsten.png';
+import karsten from '../assets/karsten.webp';
 import eda from '../assets/eda.png';
 import dev from '../assets/dev.png';
 import musicProd from '../assets/music_prod.png';

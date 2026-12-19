@@ -65,14 +65,11 @@ export const hero = {
   ],
 };
 
-// Label on the "View more" button under the home highlights.
-export const featuredCta = 'View more';
-
 // "View full experience" button below the selected-projects list — bridges the
 // home highlights to the full Experience page (timeline + project bands).
 export const projectsCta = { label: 'View full experience', to: '/experience' };
 
-// Post-footer intro band (AboutHomePage).
+// Post-footer intro band (AboutCapabilities).
 export const aboutIntro = {
   title: 'Firmware and FPGAs for audio hardware',
   body: 'I build the firmware and FPGA logic inside audio hardware: most recently bare-metal C and pre-silicon SystemC models at Intel, real-time fixed-point DSP in RTL on my own time. A guitarist and bassist who has run front-of-house, I build gear the way a musician needs it — low-latency and reliable on stage.',
